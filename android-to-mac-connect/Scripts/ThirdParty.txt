@@ -1,0 +1,11 @@
+CordBeam uses these dynamically linked libraries under the GNU Lesser
+General Public License, version 2.1 or later. Copies of their licenses are
+in this directory.
+
+libmtp
+https://github.com/libmtp/libmtp
+https://formulae.brew.sh/formula/libmtp
+
+libusb
+https://github.com/libusb/libusb
+https://formulae.brew.sh/formula/libusb

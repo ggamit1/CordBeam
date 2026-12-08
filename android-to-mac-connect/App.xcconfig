@@ -1,0 +1,16 @@
+CODE_SIGN_IDENTITY = -
+CODE_SIGN_STYLE = Manual
+CURRENT_PROJECT_VERSION = 1
+ENABLE_APP_SANDBOX = NO
+ENABLE_USER_SCRIPT_SANDBOXING = NO
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_FILE = Resources/Info.plist
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
+HEADER_SEARCH_PATHS = $(inherited) "$(TARGET_TEMP_DIR)/USBHeaders"
+LIBRARY_SEARCH_PATHS = $(inherited) "$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)"
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks
+MARKETING_VERSION = 1.0
+OTHER_LDFLAGS = $(inherited) -lmtp.9 -lusb-1.0.0
+PRODUCT_BUNDLE_IDENTIFIER = app.usbtransfer.mac
+PRODUCT_NAME = CordBeam
+SWIFT_OBJC_BRIDGING_HEADER = Sources/USBTransfer-Bridging-Header.h
