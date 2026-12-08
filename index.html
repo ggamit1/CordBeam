@@ -195,6 +195,7 @@
       box-shadow: inset 0 1px 0 #ffffff38, 0 15px 32px #0004;
     }
     .shot a:hover { border-color: #adcaffb8; }
+    .shot picture { display: block; }
     .shot img { width: 100%; height: auto; border-radius: 13px; }
     .hero .shot a {
       padding: clamp(7px, 1.1vw, 14px);
@@ -276,7 +277,12 @@
           <span class="requirements">Apple silicon · macOS 26 or later</span>
         </div>
         <figure class="shot">
-          <a href="images/files.png" class="glass"><img src="images/files.png" width="1680" height="1344" alt="CordBeam file list with Upload and Download controls and a Date Modified column."></a>
+          <a href="images/files.png?v=8974e068a217" class="glass">
+            <picture>
+              <source srcset="images/files.webp" type="image/webp">
+              <img src="images/files.png?v=8974e068a217" width="1680" height="1344" fetchpriority="high" alt="CordBeam file list with Upload and Download controls and a Date Modified column.">
+            </picture>
+          </a>
           <figcaption>Select files or folders, then click <strong>Download</strong> to copy them to your Mac.</figcaption>
         </figure>
       </div>
@@ -304,7 +310,12 @@
             <p>CordBeam opens the phone’s storage when it connects.</p>
           </div>
           <figure class="shot">
-            <a href="images/connect.png"><img src="images/connect.png" width="1680" height="1344" loading="lazy" alt="CordBeam’s connection screen with instructions to connect a data cable, unlock Android, and choose File transfer."></a>
+            <a href="images/connect.png?v=3a0157a0e035">
+              <picture>
+                <source srcset="images/connect.webp" type="image/webp">
+                <img src="images/connect.png?v=3a0157a0e035" width="1680" height="1344" alt="CordBeam’s connection screen with instructions to connect a data cable, unlock Android, and choose File transfer.">
+              </picture>
+            </a>
             <figcaption>CordBeam’s connection screen before the phone is ready.</figcaption>
           </figure>
         </section>
@@ -325,7 +336,12 @@
             </div>
           </div>
           <figure class="shot">
-            <a href="images/thumbnails.png"><img src="images/thumbnails.png" width="1680" height="1344" loading="lazy" alt="CordBeam’s Thumbnails view with glass folder icons and dates below the filenames."></a>
+            <a href="images/thumbnails.png?v=dbf874fbc7a3">
+              <picture>
+                <source srcset="images/thumbnails.webp" type="image/webp">
+                <img src="images/thumbnails.png?v=dbf874fbc7a3" width="1680" height="1344" alt="CordBeam’s Thumbnails view with glass folder icons and dates below the filenames.">
+              </picture>
+            </a>
             <figcaption>Switch to <strong>Thumbnails</strong> for a grid view with photo previews where available.</figcaption>
           </figure>
         </section>
@@ -336,7 +352,12 @@
             <p>Click <strong>History</strong> in the toolbar to see what you sent and received. Use <strong>Sort by Date</strong> to find your latest transfers. Click <strong>Open</strong> beside a received item to open the local copy.</p>
           </div>
           <figure class="shot">
-            <a href="images/history.png"><img src="images/history.png" width="1680" height="864" loading="lazy" alt="Transfer History showing sample items, sizes, dates, and Open buttons for received files."></a>
+            <a href="images/history.png?v=4c455a7cb533">
+              <picture>
+                <source srcset="images/history.webp" type="image/webp">
+                <img src="images/history.png?v=4c455a7cb533" width="1680" height="864" alt="Transfer History showing sample items, sizes, dates, and Open buttons for received files.">
+              </picture>
+            </a>
             <figcaption>History shows completed transfers alongside their dates and sizes.</figcaption>
           </figure>
         </section>
