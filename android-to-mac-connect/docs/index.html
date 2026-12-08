@@ -8,123 +8,253 @@
   <link rel="icon" href="images/cordbeam.png">
   <style>
     :root {
-      color-scheme: light;
-      --ink: #182649;
-      --muted: #52607a;
-      --blue: #284abc;
-      --line: #dbe3f3;
-      --paper: #f5f8ff;
-      --white: #fff;
+      color-scheme: dark;
+      --base: #0a0d1d;
+      --ink: #f5f7ff;
+      --muted: #b6c1db;
+      --accent: #b8d8ff;
+      --line: #a7baf02b;
+      --panel: #151c34;
+      --focus: #a6d6ff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--paper);
+      background: var(--base);
       color: var(--ink);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; line-height: 1.6; }
-    a { color: var(--blue); text-underline-offset: .2em; }
-    a:focus-visible, summary:focus-visible { outline: 3px solid #5879ec; outline-offset: 5px; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
     h1, h2, h3, p, figure { margin: 0; }
-    h1, h2, h3 { line-height: 1.14; text-wrap: balance; }
+    h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
     p, li { color: var(--muted); }
     img { display: block; max-width: 100%; }
     strong { color: var(--ink); }
-    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .wrap { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      z-index: 2;
+      top: .6rem;
+      left: 1rem;
+      padding: .6rem 1rem;
+      border-radius: .5rem;
+      background: var(--panel);
+      transform: translateY(-180%);
+    }
+    .skip-link:focus { transform: none; }
 
-    header { background: #f9fbff; border-bottom: 1px solid var(--line); }
-    header .wrap, nav, .brand { display: flex; align-items: center; }
-    header .wrap { justify-content: space-between; gap: 20px; min-height: 74px; }
-    .brand { gap: 9px; text-decoration: none; color: var(--ink); font-size: 1.12rem; font-weight: 750; }
-    .brand img { width: 44px; height: 44px; }
-    nav { gap: clamp(12px, 3vw, 32px); }
-    nav a { color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; }
-    nav a:hover { color: var(--blue); text-decoration: underline; }
+    .glass {
+      border: 1px solid #c4d4ff45;
+      background: #1a2440;
+      box-shadow: inset 0 1px 0 #ffffff35, inset 0 -1px 0 #8eb8ff1c, 0 12px 35px #0005;
+    }
+
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      .glass {
+        background: linear-gradient(145deg, #d9e8ff29, #a4b7fc0c 52%, #141b3a64), #11182f83;
+        -webkit-backdrop-filter: blur(24px) saturate(155%);
+        backdrop-filter: blur(24px) saturate(155%);
+      }
+    }
+
+    header { position: sticky; top: 16px; z-index: 1; padding-top: 16px; pointer-events: none; }
+    .topbar, nav, .brand { display: flex; align-items: center; }
+    .topbar {
+      justify-content: space-between;
+      gap: 20px;
+      padding: 8px 12px 8px 14px;
+      border-radius: 999px;
+      pointer-events: auto;
+    }
+    .brand { gap: 9px; padding-right: 8px; color: var(--ink); font-size: 1.12rem; font-weight: 720; text-decoration: none; }
+    .brand img { width: 42px; height: 42px; }
+    nav { gap: 3px; }
+    nav a {
+      border-radius: 999px;
+      padding: .47rem .82rem;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav a:hover { background: #c4d6ff26; }
 
     .hero {
-      padding: clamp(52px, 8vw, 108px) 0;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin-top: -76px;
+      padding: clamp(150px, 13vw, 190px) 0 clamp(68px, 8vw, 116px);
       background:
-        radial-gradient(ellipse at 81% 28%, #dcdfff 0, transparent 53%),
-        radial-gradient(ellipse at 6% 95%, #d8f1fc 0, transparent 45%),
-        #eef3ff;
+        radial-gradient(ellipse at 89% 28%, #403d966b, transparent 48%),
+        radial-gradient(ellipse at 70% 92%, #064960a8, transparent 48%),
+        linear-gradient(135deg, #11162e, #131730 53%, #0a1529);
       border-bottom: 1px solid var(--line);
     }
-    .hero .wrap, .split { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: clamp(24px, 5vw, 56px); }
-    .hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.4rem); letter-spacing: -.065em; }
-    .hero p { margin: 18px 0 24px; max-width: 38ch; font-size: 1.05rem; }
-    .download {
-      display: inline-block;
-      border-radius: 12px;
-      padding: 12px 19px;
-      background: #2647ad;
-      box-shadow: 0 5px 16px #1d379c28;
-      color: var(--white);
-      font-weight: 700;
-      text-decoration: none;
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 11%;
+      right: -13%;
+      width: min(950px, 85vw);
+      aspect-ratio: 1.14;
+      border-radius: 50%;
+      background: conic-gradient(from 218deg, #25657a00, #6af8ee80, #2b7fde64, #ab94ff7d, #7b62ff32, #25657a00 78%);
+      filter: blur(56px);
+      transform: rotate(-16deg);
+      pointer-events: none;
     }
-    .download:hover { background: #1b368a; }
-    .requirements { display: block; margin-top: 11px; color: var(--muted); font-size: .86rem; }
+    .hero .wrap, .split {
+      display: grid;
+      grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 70px);
+    }
+    .hero .wrap { grid-template-columns: minmax(0, .89fr) minmax(0, 1.11fr); }
+    .hero h1 {
+      font-size: clamp(2.15rem, 4vw, 3.85rem);
+      font-weight: 720;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+      text-wrap: pretty;
+    }
+    .hero h1 span { display: block; color: #b9d9ff; }
+    .hero p { margin: 22px 0 28px; max-width: 37ch; font-size: clamp(1rem, 1.4vw, 1.14rem); }
+    .download {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .45rem 1.15rem .45rem .5rem;
+      border: 1px solid #cdf0ffb0;
+      border-radius: 999px;
+      background: linear-gradient(155deg, #d8f2ff, #a5ceff 65%, #9cb3ff);
+      box-shadow: inset 0 1px 1px #fff, inset 0 -2px 6px #5375d34a, 0 7px 24px #83aaff4a;
+      color: #111c3b;
+      font-weight: 750;
+      text-decoration: none;
+      transition: box-shadow .18s ease, filter .18s ease;
+    }
+    .download:hover { filter: brightness(1.08); box-shadow: inset 0 1px 1px #fff, 0 8px 34px #9bbfff80; }
+    .download-icon {
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      border: 1px solid #49669d36;
+      border-radius: 50%;
+      background: #ffffff53;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .requirements { display: block; margin-top: 14px; color: var(--muted); font-size: .875rem; }
 
-    section { padding: clamp(40px, 7vw, 72px) 0; }
+    .guide {
+      background:
+        radial-gradient(ellipse 64% 27% at 0% 37%, #25386b40, transparent),
+        radial-gradient(ellipse 57% 27% at 100% 58%, #34316947, transparent),
+        var(--base);
+    }
+    section { padding: clamp(50px, 7vw, 90px) 0; scroll-margin-top: 100px; }
     section + section { border-top: 1px solid var(--line); }
-    h2 { margin-bottom: 15px; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.045em; }
+    h2 { margin-bottom: 16px; font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.055em; }
     h3 { margin-bottom: 8px; font-size: 1.12rem; }
-    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 25px 0 0; list-style: none; counter-reset: step; }
-    .steps li, .transfer-card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--white); }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 26px 0 0; list-style: none; counter-reset: step; }
+    .steps li, .transfer-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      background: linear-gradient(145deg, #253150, var(--panel) 72%);
+      box-shadow: inset 0 1px 0 #ffffff0d;
+    }
     .steps li { counter-increment: step; }
     .steps li::before {
       content: counter(step);
       display: grid;
       place-items: center;
-      width: 29px;
-      height: 29px;
-      margin-bottom: 14px;
-      border-radius: 9px;
-      background: #eaf0ff;
-      color: var(--blue);
+      width: 33px;
+      height: 33px;
+      margin-bottom: 16px;
+      border: 1px solid #c0d9ff40;
+      border-radius: 50%;
+      background: #bfd4ff1a;
+      color: var(--accent);
       font-weight: 750;
-      font-size: .88rem;
+      font-size: .9rem;
     }
     .steps h3 { color: var(--ink); }
 
     .shot { min-width: 0; }
     .shot a {
       display: block;
-      overflow: hidden;
-      border: 1px solid #ced9ed;
-      border-radius: 13px;
-      background: var(--white);
-      box-shadow: 0 12px 34px #354f851c;
+      border: 1px solid #b6ceff4a;
+      border-radius: 20px;
+      padding: 7px;
+      background: linear-gradient(150deg, #90aaf83d, #6f92cc12 60%, #6becff22);
+      box-shadow: inset 0 1px 0 #ffffff38, 0 15px 32px #0004;
     }
-    .shot img { width: 100%; height: auto; }
-    figcaption { margin-top: 9px; color: var(--muted); font-size: .875rem; }
-    .shot a:hover { border-color: #7d95d6; }
-    .directions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0 30px; }
+    .shot a:hover { border-color: #adcaffb8; }
+    .shot img { width: 100%; height: auto; border-radius: 13px; }
+    .hero .shot a {
+      padding: clamp(7px, 1.1vw, 14px);
+      border-radius: 25px;
+      box-shadow: inset 0 1px 1px #ffffff50, inset 0 -1px 0 #8eb8ff1c, 0 25px 74px #05091e91;
+    }
+    figcaption { margin-top: 11px; color: var(--muted); font-size: .875rem; }
+    .directions { display: grid; gap: 12px; margin: 25px 0 0; }
     .checklist { margin: 14px 0 0; padding-left: 1.4em; }
     .checklist li + li { margin-top: 8px; }
-    .split.reverse { grid-template-columns: 1.12fr .88fr; }
+    .checklist + p { margin-top: 14px; }
+    .split.reverse { grid-template-columns: minmax(0, 1.17fr) minmax(0, .83fr); }
     .split.reverse .shot { order: -1; }
-    details { border-bottom: 1px solid var(--line); }
-    summary { padding: 15px 4px; font-weight: 650; cursor: pointer; }
-    details p { padding: 0 4px 16px; max-width: 66ch; }
-    footer { padding: 24px 0 34px; border-top: 1px solid var(--line); background: #eef3ff; }
+    .questions {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--panel);
+      padding: 0 22px;
+    }
+    details + details { border-top: 1px solid var(--line); }
+    summary { padding: 16px 0; font-weight: 650; cursor: pointer; }
+    summary:hover { color: var(--accent); }
+    details p { padding: 0 0 16px; max-width: 66ch; }
+    footer { padding: 26px 0 36px; border-top: 1px solid var(--line); }
     footer p { font-size: .9rem; }
 
-    @media (max-width: 760px) {
+    @media (max-width: 860px) {
+      .wrap { width: calc(100% - 48px); }
+      .hero .wrap, .split { gap: 28px; }
+    }
+    @media (max-width: 720px) {
       .hero .wrap, .split, .split.reverse { grid-template-columns: 1fr; }
       .split.reverse .shot { order: 0; }
-      .hero p { max-width: 52ch; }
+      .hero h1 { font-size: clamp(2.05rem, 9.5vw, 3.5rem); }
+      .hero p { max-width: 45ch; }
+      .hero::before { top: 42%; right: -15%; width: 110vw; }
+      .steps { grid-template-columns: 1fr; gap: 12px; }
     }
     @media (max-width: 540px) {
-      .wrap { width: calc(100% - 30px); }
-      header .wrap { align-items: flex-start; flex-direction: column; gap: 4px; padding: 9px 0 12px; }
-      nav { flex-wrap: wrap; }
-      .steps, .directions { grid-template-columns: 1fr; }
+      .wrap { width: calc(100% - 32px); }
+      header { position: relative; top: 0; }
+      .topbar { flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px 10px; border-radius: 21px; }
+      .brand img { width: 37px; height: 37px; }
+      nav { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0; }
+      nav a { padding: .42rem .48rem; font-size: .82rem; }
+      .hero { margin-top: -104px; padding-top: 147px; }
+      section { scroll-margin-top: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .download { transition: none; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .glass { background: #1a2440; -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to guide</a>
   <header>
-    <div class="wrap">
+    <div class="wrap topbar glass">
       <a class="brand" href="#top"><img src="images/cordbeam.png" width="44" height="44" alt="">CordBeam</a>
       <nav aria-label="Guide">
         <a href="#install">Install</a>
@@ -136,93 +266,99 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <div class="hero">
       <div class="wrap">
         <div>
-          <h1>Move files between Android and Mac</h1>
+          <h1>Move files between <span>Android and Mac</span></h1>
           <p>Connect your phone by USB to browse folders, preview photos, and copy files in either direction.</p>
-          <a class="download" href="downloads/CordBeam-1.0.dmg" download>Download CordBeam 1.0</a>
+          <a class="download" href="downloads/CordBeam-1.0.dmg" download><span class="download-icon" aria-hidden="true">↓</span>Download CordBeam 1.0</a>
           <span class="requirements">Apple silicon · macOS 26 or later</span>
         </div>
         <figure class="shot">
-          <a href="images/files.png"><img src="images/files.png" alt="CordBeam file list with two files selected, alongside Upload and Download controls and a Date Modified column."></a>
+          <a href="images/files.png" class="glass"><img src="images/files.png" width="1680" height="1344" alt="CordBeam file list with Upload and Download controls and a Date Modified column."></a>
           <figcaption>Select files or folders, then click <strong>Download</strong> to copy them to your Mac.</figcaption>
         </figure>
       </div>
     </div>
 
-    <div class="wrap">
-      <section id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Install CordBeam</h2>
-        <ol class="steps">
-          <li><h3>Open the disk image</h3><p>Download and double-click <a href="downloads/CordBeam-1.0.dmg" download>CordBeam-1.0.dmg</a>.</p></li>
-          <li><h3>Copy the app</h3><p>In the disk image window, drag <strong>CordBeam</strong> onto <strong>Applications</strong>.</p></li>
-          <li><h3>Launch from Applications</h3><p>Open <strong>Applications → CordBeam</strong>. You can eject the installer disk image once the app is copied.</p></li>
-        </ol>
-      </section>
-
-      <section id="connect" class="split reverse" aria-labelledby="connect-title">
-        <div>
-          <h2 id="connect-title">Connect your Android phone</h2>
-          <ol class="checklist">
-            <li>Plug the phone into your Mac using a USB data cable.</li>
-            <li>Unlock the phone. If your Mac asks to allow the accessory, click <strong>Allow</strong>.</li>
-            <li>Tap the USB notification on the phone and select <strong>File transfer</strong> (sometimes called <strong>MTP</strong>).</li>
+    <div class="guide">
+      <div class="wrap">
+        <section id="install" aria-labelledby="install-title">
+          <h2 id="install-title">Install CordBeam</h2>
+          <ol class="steps">
+            <li><h3>Open the disk image</h3><p>Download and double-click <a href="downloads/CordBeam-1.0.dmg" download>CordBeam-1.0.dmg</a>.</p></li>
+            <li><h3>Copy the app</h3><p>In the disk image window, drag <strong>CordBeam</strong> onto <strong>Applications</strong>.</p></li>
+            <li><h3>Launch from Applications</h3><p>Open <strong>Applications → CordBeam</strong>. You can eject the installer disk image once the app is copied.</p></li>
           </ol>
-          <p style="margin-top: 14px;">CordBeam opens the phone’s storage when it connects.</p>
-        </div>
-        <figure class="shot">
-          <a href="images/connect.png"><img src="images/connect.png" loading="lazy" alt="CordBeam’s connection screen with instructions to connect a data cable, unlock Android, and choose File transfer."></a>
-          <figcaption>CordBeam’s connection screen before the phone is ready.</figcaption>
-        </figure>
-      </section>
+        </section>
 
-      <section id="transfer" aria-labelledby="transfer-title">
-        <h2 id="transfer-title">Copy your files</h2>
-        <p>Double-click a folder to open it. Use <strong>Sort</strong> to organize items by name, size, or date modified.</p>
-        <div class="directions">
-          <article class="transfer-card">
-            <h3>Android to Mac</h3>
-            <p>Select files or folders and click <strong>Download</strong>, then choose a destination. You can also drag the selection to a Finder window or the Desktop.</p>
-          </article>
-          <article class="transfer-card">
-            <h3>Mac to Android</h3>
-            <p>Open the destination folder in CordBeam. Click <strong>Upload</strong> to choose files or folders, or drag them from Finder into the app.</p>
-          </article>
-        </div>
-        <figure class="shot">
-          <a href="images/thumbnails.png"><img src="images/thumbnails.png" loading="lazy" alt="CordBeam’s Thumbnails view with glass folder icons and dates below the filenames."></a>
-          <figcaption>Switch to <strong>Thumbnails</strong> for a grid view with photo previews where available.</figcaption>
-        </figure>
-      </section>
+        <section id="connect" class="split reverse" aria-labelledby="connect-title">
+          <div>
+            <h2 id="connect-title">Connect your Android phone</h2>
+            <ol class="checklist">
+              <li>Plug the phone into your Mac using a USB data cable.</li>
+              <li>Unlock the phone. If your Mac asks to allow the accessory, click <strong>Allow</strong>.</li>
+              <li>Tap the USB notification on the phone and select <strong>File transfer</strong> (sometimes called <strong>MTP</strong>).</li>
+            </ol>
+            <p>CordBeam opens the phone’s storage when it connects.</p>
+          </div>
+          <figure class="shot">
+            <a href="images/connect.png"><img src="images/connect.png" width="1680" height="1344" loading="lazy" alt="CordBeam’s connection screen with instructions to connect a data cable, unlock Android, and choose File transfer."></a>
+            <figcaption>CordBeam’s connection screen before the phone is ready.</figcaption>
+          </figure>
+        </section>
 
-      <section id="history" class="split" aria-labelledby="history-title">
-        <div>
-          <h2 id="history-title">Find recent transfers</h2>
-          <p>Click <strong>History</strong> in the toolbar to see what you sent and received. Use <strong>Sort by Date</strong> to find your latest transfers. Click <strong>Open</strong> beside a received item to open the local copy.</p>
-        </div>
-        <figure class="shot">
-          <a href="images/history.png"><img src="images/history.png" loading="lazy" alt="Transfer History showing sample items, sizes, dates, and Open buttons for received files."></a>
-          <figcaption>History shows completed transfers alongside their dates and sizes.</figcaption>
-        </figure>
-      </section>
+        <section id="transfer" class="split" aria-labelledby="transfer-title">
+          <div>
+            <h2 id="transfer-title">Copy your files</h2>
+            <p>Double-click a folder to open it. Use <strong>Sort</strong> to organize items by name, size, or date modified.</p>
+            <div class="directions">
+              <article class="transfer-card">
+                <h3>Android to Mac</h3>
+                <p>Select files or folders and click <strong>Download</strong>, then choose a destination. You can also drag the selection to a Finder window or the Desktop.</p>
+              </article>
+              <article class="transfer-card">
+                <h3>Mac to Android</h3>
+                <p>Open the destination folder in CordBeam. Click <strong>Upload</strong> to choose files or folders, or drag them from Finder into the app.</p>
+              </article>
+            </div>
+          </div>
+          <figure class="shot">
+            <a href="images/thumbnails.png"><img src="images/thumbnails.png" width="1680" height="1344" loading="lazy" alt="CordBeam’s Thumbnails view with glass folder icons and dates below the filenames."></a>
+            <figcaption>Switch to <strong>Thumbnails</strong> for a grid view with photo previews where available.</figcaption>
+          </figure>
+        </section>
 
-      <section id="help" aria-labelledby="help-title">
-        <h2 id="help-title">Troubleshooting</h2>
-        <details>
-          <summary>My phone only charges</summary>
-          <p>Use a cable that supports data. Unlock your phone and choose <strong>File transfer</strong> in its USB settings.</p>
-        </details>
-        <details>
-          <summary>CordBeam can’t connect</summary>
-          <p>Quit any other Android transfer app that may be using the phone. Keep the phone unlocked and click <strong>Try Again</strong>.</p>
-        </details>
-        <details>
-          <summary>A transfer stopped partway through</summary>
-          <p>Check the progress message. If <strong>Retry</strong> is available, use it to copy the remaining items. If the cable disconnected, reconnect the phone, select <strong>File transfer</strong>, and start a new transfer for the remaining items.</p>
-        </details>
-      </section>
+        <section id="history" class="split" aria-labelledby="history-title">
+          <div>
+            <h2 id="history-title">Find recent transfers</h2>
+            <p>Click <strong>History</strong> in the toolbar to see what you sent and received. Use <strong>Sort by Date</strong> to find your latest transfers. Click <strong>Open</strong> beside a received item to open the local copy.</p>
+          </div>
+          <figure class="shot">
+            <a href="images/history.png"><img src="images/history.png" width="1680" height="864" loading="lazy" alt="Transfer History showing sample items, sizes, dates, and Open buttons for received files."></a>
+            <figcaption>History shows completed transfers alongside their dates and sizes.</figcaption>
+          </figure>
+        </section>
+
+        <section id="help" aria-labelledby="help-title">
+          <h2 id="help-title">Troubleshooting</h2>
+          <div class="questions">
+            <details>
+              <summary>My phone only charges</summary>
+              <p>Use a cable that supports data. Unlock your phone and choose <strong>File transfer</strong> in its USB settings.</p>
+            </details>
+            <details>
+              <summary>CordBeam can’t connect</summary>
+              <p>Quit any other Android transfer app that may be using the phone. Keep the phone unlocked and click <strong>Try Again</strong>.</p>
+            </details>
+            <details>
+              <summary>A transfer stopped partway through</summary>
+              <p>Check the progress message. If <strong>Retry</strong> is available, use it to copy the remaining items. If the cable disconnected, reconnect the phone, select <strong>File transfer</strong>, and start a new transfer for the remaining items.</p>
+            </details>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
