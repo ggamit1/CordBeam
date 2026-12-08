@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install CordBeam and learn to browse and transfer Android files over USB on your Mac.">
+  <title>CordBeam · User Guide</title>
+  <link rel="icon" href="images/cordbeam.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182649;
+      --muted: #52607a;
+      --blue: #284abc;
+      --line: #dbe3f3;
+      --paper: #f5f8ff;
+      --white: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.6; }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #5879ec; outline-offset: 5px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { line-height: 1.14; text-wrap: balance; }
+    p, li { color: var(--muted); }
+    img { display: block; max-width: 100%; }
+    strong { color: var(--ink); }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    header { background: #f9fbff; border-bottom: 1px solid var(--line); }
+    header .wrap, nav, .brand { display: flex; align-items: center; }
+    header .wrap { justify-content: space-between; gap: 20px; min-height: 74px; }
+    .brand { gap: 9px; text-decoration: none; color: var(--ink); font-size: 1.12rem; font-weight: 750; }
+    .brand img { width: 44px; height: 44px; }
+    nav { gap: clamp(12px, 3vw, 32px); }
+    nav a { color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; }
+    nav a:hover { color: var(--blue); text-decoration: underline; }
+
+    .hero {
+      padding: clamp(52px, 8vw, 108px) 0;
+      background:
+        radial-gradient(ellipse at 81% 28%, #dcdfff 0, transparent 53%),
+        radial-gradient(ellipse at 6% 95%, #d8f1fc 0, transparent 45%),
+        #eef3ff;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero .wrap, .split { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: clamp(24px, 5vw, 56px); }
+    .hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.4rem); letter-spacing: -.065em; }
+    .hero p { margin: 18px 0 24px; max-width: 38ch; font-size: 1.05rem; }
+    .download {
+      display: inline-block;
+      border-radius: 12px;
+      padding: 12px 19px;
+      background: #2647ad;
+      box-shadow: 0 5px 16px #1d379c28;
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .download:hover { background: #1b368a; }
+    .requirements { display: block; margin-top: 11px; color: var(--muted); font-size: .86rem; }
+
+    section { padding: clamp(40px, 7vw, 72px) 0; }
+    section + section { border-top: 1px solid var(--line); }
+    h2 { margin-bottom: 15px; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.045em; }
+    h3 { margin-bottom: 8px; font-size: 1.12rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 25px 0 0; list-style: none; counter-reset: step; }
+    .steps li, .transfer-card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--white); }
+    .steps li { counter-increment: step; }
+    .steps li::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 29px;
+      height: 29px;
+      margin-bottom: 14px;
+      border-radius: 9px;
+      background: #eaf0ff;
+      color: var(--blue);
+      font-weight: 750;
+      font-size: .88rem;
+    }
+    .steps h3 { color: var(--ink); }
+
+    .shot { min-width: 0; }
+    .shot a {
+      display: block;
+      overflow: hidden;
+      border: 1px solid #ced9ed;
+      border-radius: 13px;
+      background: var(--white);
+      box-shadow: 0 12px 34px #354f851c;
+    }
+    .shot img { width: 100%; height: auto; }
+    figcaption { margin-top: 9px; color: var(--muted); font-size: .875rem; }
+    .shot a:hover { border-color: #7d95d6; }
+    .directions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0 30px; }
+    .checklist { margin: 14px 0 0; padding-left: 1.4em; }
+    .checklist li + li { margin-top: 8px; }
+    .split.reverse { grid-template-columns: 1.12fr .88fr; }
+    .split.reverse .shot { order: -1; }
+    details { border-bottom: 1px solid var(--line); }
+    summary { padding: 15px 4px; font-weight: 650; cursor: pointer; }
+    details p { padding: 0 4px 16px; max-width: 66ch; }
+    footer { padding: 24px 0 34px; border-top: 1px solid var(--line); background: #eef3ff; }
+    footer p { font-size: .9rem; }
+
+    @media (max-width: 760px) {
+      .hero .wrap, .split, .split.reverse { grid-template-columns: 1fr; }
+      .split.reverse .shot { order: 0; }
+      .hero p { max-width: 52ch; }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: calc(100% - 30px); }
+      header .wrap { align-items: flex-start; flex-direction: column; gap: 4px; padding: 9px 0 12px; }
+      nav { flex-wrap: wrap; }
+      .steps, .directions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="images/cordbeam.png" width="44" height="44" alt="">CordBeam</a>
+      <nav aria-label="Guide">
+        <a href="#install">Install</a>
+        <a href="#connect">Connect</a>
+        <a href="#transfer">Transfer</a>
+        <a href="#history">History</a>
+        <a href="#help">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Move files between Android and Mac</h1>
+          <p>Connect your phone by USB to browse folders, preview photos, and copy files in either direction.</p>
+          <a class="download" href="downloads/CordBeam-1.0.dmg" download>Download CordBeam 1.0</a>
+          <span class="requirements">Apple silicon · macOS 26 or later</span>
+        </div>
+        <figure class="shot">
+          <a href="images/files.png"><img src="images/files.png" alt="CordBeam file list with two files selected, alongside Upload and Download controls and a Date Modified column."></a>
+          <figcaption>Select files or folders, then click <strong>Download</strong> to copy them to your Mac.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Install CordBeam</h2>
+        <ol class="steps">
+          <li><h3>Open the disk image</h3><p>Download and double-click <a href="downloads/CordBeam-1.0.dmg" download>CordBeam-1.0.dmg</a>.</p></li>
+          <li><h3>Copy the app</h3><p>In the disk image window, drag <strong>CordBeam</strong> onto <strong>Applications</strong>.</p></li>
+          <li><h3>Launch from Applications</h3><p>Open <strong>Applications → CordBeam</strong>. You can eject the installer disk image once the app is copied.</p></li>
+        </ol>
+      </section>
+
+      <section id="connect" class="split reverse" aria-labelledby="connect-title">
+        <div>
+          <h2 id="connect-title">Connect your Android phone</h2>
+          <ol class="checklist">
+            <li>Plug the phone into your Mac using a USB data cable.</li>
+            <li>Unlock the phone. If your Mac asks to allow the accessory, click <strong>Allow</strong>.</li>
+            <li>Tap the USB notification on the phone and select <strong>File transfer</strong> (sometimes called <strong>MTP</strong>).</li>
+          </ol>
+          <p style="margin-top: 14px;">CordBeam opens the phone’s storage when it connects.</p>
+        </div>
+        <figure class="shot">
+          <a href="images/connect.png"><img src="images/connect.png" loading="lazy" alt="CordBeam’s connection screen with instructions to connect a data cable, unlock Android, and choose File transfer."></a>
+          <figcaption>CordBeam’s connection screen before the phone is ready.</figcaption>
+        </figure>
+      </section>
+
+      <section id="transfer" aria-labelledby="transfer-title">
+        <h2 id="transfer-title">Copy your files</h2>
+        <p>Double-click a folder to open it. Use <strong>Sort</strong> to organize items by name, size, or date modified.</p>
+        <div class="directions">
+          <article class="transfer-card">
+            <h3>Android to Mac</h3>
+            <p>Select files or folders and click <strong>Download</strong>, then choose a destination. You can also drag the selection to a Finder window or the Desktop.</p>
+          </article>
+          <article class="transfer-card">
+            <h3>Mac to Android</h3>
+            <p>Open the destination folder in CordBeam. Click <strong>Upload</strong> to choose files or folders, or drag them from Finder into the app.</p>
+          </article>
+        </div>
+        <figure class="shot">
+          <a href="images/thumbnails.png"><img src="images/thumbnails.png" loading="lazy" alt="CordBeam’s Thumbnails view with glass folder icons and dates below the filenames."></a>
+          <figcaption>Switch to <strong>Thumbnails</strong> for a grid view with photo previews where available.</figcaption>
+        </figure>
+      </section>
+
+      <section id="history" class="split" aria-labelledby="history-title">
+        <div>
+          <h2 id="history-title">Find recent transfers</h2>
+          <p>Click <strong>History</strong> in the toolbar to see what you sent and received. Use <strong>Sort by Date</strong> to find your latest transfers. Click <strong>Open</strong> beside a received item to open the local copy.</p>
+        </div>
+        <figure class="shot">
+          <a href="images/history.png"><img src="images/history.png" loading="lazy" alt="Transfer History showing sample items, sizes, dates, and Open buttons for received files."></a>
+          <figcaption>History shows completed transfers alongside their dates and sizes.</figcaption>
+        </figure>
+      </section>
+
+      <section id="help" aria-labelledby="help-title">
+        <h2 id="help-title">Troubleshooting</h2>
+        <details>
+          <summary>My phone only charges</summary>
+          <p>Use a cable that supports data. Unlock your phone and choose <strong>File transfer</strong> in its USB settings.</p>
+        </details>
+        <details>
+          <summary>CordBeam can’t connect</summary>
+          <p>Quit any other Android transfer app that may be using the phone. Keep the phone unlocked and click <strong>Try Again</strong>.</p>
+        </details>
+        <details>
+          <summary>A transfer stopped partway through</summary>
+          <p>Check the progress message. If <strong>Retry</strong> is available, use it to copy the remaining items. If the cable disconnected, reconnect the phone, select <strong>File transfer</strong>, and start a new transfer for the remaining items.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>CordBeam · Android file transfer over USB</p></div>
+  </footer>
+</body>
+</html>
