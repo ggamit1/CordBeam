@@ -2,7 +2,7 @@
 
 A native Mac app for copying files and folders to and from Android over USB. Runs on Apple silicon with macOS 26 or later.
 
-[Illustrated user guide](docs/index.html) · [Download CordBeam 1.0](docs/downloads/CordBeam-1.0.dmg)
+[Online user guide](https://ggamit1.github.io/CordBeam/) · [Download CordBeam 1.0](docs/downloads/CordBeam-1.0.dmg)
 
 ## Use the app
 
